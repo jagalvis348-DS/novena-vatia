@@ -5,6 +5,7 @@
 @font-face{font-family:'Prompt';font-weight:700;src:url('../fuentes/prompt-700.woff2') format('woff2')}
 @font-face{font-family:'Brinnan';font-weight:700;src:url('../fuentes/brinnan-700.otf') format('opentype')}
 *{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;overscroll-behavior:none;touch-action:manipulation}
 html,body{width:100%;height:100%;overflow:hidden;background:#000}
 body.reposo,body.sin-controles{cursor:none}
 #escenario{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;opacity:0;transition:opacity 1.2s}
@@ -51,8 +52,9 @@ p{text-wrap:pretty}
 /* ---- controles discretos ---- */
 #controles{position:absolute;right:26px;bottom:12px;display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;
   background:rgba(0,0,0,.45);color:#fff;font:500 17px 'Prompt',sans-serif;transition:opacity .5s;z-index:20}
-#controles button{all:unset;cursor:pointer;width:34px;height:30px;display:grid;place-items:center;border-radius:999px;font-size:19px;opacity:.85}
-#controles button:hover{background:rgba(255,255,255,.18);opacity:1}
+#controles button{all:unset;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;width:34px;height:30px;display:grid;place-items:center;border-radius:999px;font-size:19px;opacity:.85}
+@media (hover:hover) and (pointer:fine){#controles button:hover{background:rgba(255,255,255,.18);opacity:1}}
+#controles button:active{background:rgba(255,255,255,.28);opacity:1}
 #controles button:focus-visible{outline:2px solid #fff}
 #contador{min-width:74px;text-align:center;font-variant-numeric:tabular-nums;opacity:.9}
 #progreso{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.10);z-index:19;transition:opacity .5s}
@@ -150,3 +152,27 @@ body.captura #controles{display:none}
 .chispa:nth-of-type(6){left:99%;top:78%;font-size:30px;animation-delay:4s}
 .chispa:nth-of-type(7){left:-5%;top:76%;font-size:36px;animation-delay:3.4s}
 body.captura .dig,body.captura .chispa{opacity:1!important;animation:none!important}
+
+/* =================== pantallas tactiles y celular de pie =================== */
+/* en tactil los botones crecen: al escalar el lienzo quedarian demasiado pequenos para el dedo */
+@media (pointer:coarse){#controles{transform:scale(2.2);transform-origin:right bottom;right:20px;bottom:16px}}
+/* lienzo vertical 1080x1920 (lo activa motor.js): texto a todo el ancho, en columna; la ilustracion queda abajo */
+.vertical #particulas{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%) scale(1.78)}
+.vertical #controles{transform:scale(3.3);transform-origin:center bottom;right:auto;left:50%;margin-left:-125px;width:250px;justify-content:center;bottom:34px}
+.vertical #progreso{height:10px}
+#escenario.vertical .nicho{display:none}
+#escenario.vertical .titulo{white-space:normal;text-wrap:balance}
+#escenario.vertical .verso{white-space:normal;padding-left:1em;text-indent:-1em}
+#escenario.vertical .lectura,#escenario.vertical .gozos{display:flex;flex-direction:column;align-items:stretch;padding:0 50px}
+#escenario.vertical .lectura>.cab,#escenario.vertical .gozos>.cab,#escenario.vertical .lectura>.panel,#escenario.vertical .gozos>.panel,#escenario.vertical .gozos>.todos,#escenario.vertical .gozos>.puntos{
+  position:static;width:auto;left:auto;right:auto;top:auto;flex:none}
+#escenario.vertical .lectura .panel{--fs-max:48px;--fs-min:36px}
+#escenario.vertical .lectura .panel .texto p{text-align:left}
+#escenario.vertical .lectura .todos{flex-direction:column;align-items:flex-start;gap:6px}
+#escenario.vertical .lectura .todos small{font-size:20px}
+#escenario.vertical .lectura .todos span{font-size:34px}
+#escenario.vertical .cierre{font-size:34px}
+#escenario.vertical .puntos i{width:13px;height:13px}#escenario.vertical .puntos i.on{width:36px}
+#escenario.vertical .gozos .todos{flex-wrap:wrap}
+#escenario.vertical .despedida .deseo{white-space:normal}
+#escenario.vertical .logo{left:60px;right:auto;bottom:auto}

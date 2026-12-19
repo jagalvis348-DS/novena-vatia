@@ -1,0 +1,80 @@
+/* Version A · Navidad elegante: interior del pesebre a la luz de las velas (vino, madera, oro, pergamino) */
+#escenario.vA{--acento:#e9cb82;--oro:#e9cb82;--crema:#f7eedb;--tinta:#2c1711;--zoom:1;--pan:0px;font-family:Georgia,'Times New Roman',serif;color:var(--crema)}
+.vA .logo{width:118px;left:901px;bottom:34px}
+.vA .kicker{display:none}
+.vA .titulo{--titulo-max:1100px;font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--oro);text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.vA .titulo em{font-style:normal}
+.vA .filete{display:flex;align-items:center;justify-content:center;gap:22px;color:var(--oro)}
+.vA .filete i{display:block;height:1.5px;width:210px;background:linear-gradient(90deg,transparent,var(--oro))}
+.vA .filete i:last-child{transform:scaleX(-1)}
+.vA .filete b{font-size:26px;font-weight:400}
+.vA .slide.activa .filete b{animation:gira-filete 14s linear infinite;display:inline-block}
+@keyframes gira-filete{to{transform:rotate(360deg)}}
+/* portada */
+.vA .portada .bloque{position:absolute;left:0;right:0;top:740px;text-align:center}
+.vA .portada .titulo{--titulo-max:1500px;font-size:84px;line-height:1.08;letter-spacing:.11em}
+.vA .portada .resp{margin-top:14px;font-family:'Prompt',sans-serif;font-size:28px;letter-spacing:.06em;color:var(--crema)}
+.vA .portada .resp i{font-style:normal;color:var(--oro);margin:0 18px}
+.vA .portada .logo{width:150px;left:885px;bottom:40px}
+/* lectura */
+.vA .cab{position:absolute;left:0;right:0;top:128px;text-align:center}
+.vA .lectura .titulo{--titulo-max:1130px;font-size:54px;letter-spacing:.1em}
+.vA .lectura .filete{margin-top:6px}
+.vA .panel{position:absolute;background:linear-gradient(180deg,#f8edd2,#efdfba);color:var(--tinta);border:2px solid #b8893a;border-radius:14px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 0 0 8px #f5e8c8, inset 0 0 0 9.5px rgba(184,137,58,.6)}
+.vA .lectura .panel{--max-h:690px;--fs-max:40px;--fs-min:28px;left:300px;width:1150px;top:252px;padding:44px 66px 32px}
+.vA .lectura .panel p{line-height:1.47;text-align:justify;hyphens:auto}
+.vA .todos{margin-top:24px;display:flex;align-items:center;gap:26px;padding:16px 28px;border-radius:10px;background:#5a1420;border-left:6px solid #d4a94f}
+.vA .todos small{font-family:'Prompt',sans-serif;font-weight:600;font-size:18px;letter-spacing:.2em;color:var(--oro);white-space:nowrap}
+.vA .todos span{font-size:30px;font-style:italic;color:#fff6dd}
+.vA .cierre{margin-top:16px;text-align:center;font-size:29px;font-weight:700;color:#5a1420}
+.vA .puntos{color:#8a5a2b}
+/* gozos */
+.vA .gozos .cab{top:282px}
+.vA .gozos .titulo{font-size:84px;letter-spacing:.3em;padding-left:.3em}
+.vA .gozos .panel{top:404px;left:400px;right:400px;text-align:center;padding:24px 50px 30px}
+.vA .gozos .solista{display:block;font-family:'Prompt',sans-serif;font-weight:600;font-size:16px;letter-spacing:.3em;color:#8a5a2b;margin-bottom:6px}
+.vA .gozos .panel p{font-size:41px;line-height:1.48;font-style:italic}
+.vA .gozos .todos{position:absolute;left:400px;right:400px;top:752px;margin:0;justify-content:center;border-left:0;border:2px solid #d4a94f;color:var(--oro)}
+.vA .gozos .todos span{font-size:36px;font-style:normal;font-weight:700}
+.vA .gozos>.puntos{position:absolute;left:0;right:0;top:852px;color:var(--oro)}
+.vA .gozos.final .todos{top:452px;flex-direction:column;gap:14px;padding:40px 40px 46px}
+.vA .gozos.final .todos span{font-size:48px;line-height:1.4}
+.vA .gozos.final>.puntos{top:740px}
+
+/* despedida */
+.vA .despedida .bloque{left:0;right:0;top:288px;text-align:center}
+.vA .despedida .gracias{font-size:40px;font-style:italic;line-height:1.4;color:var(--crema);text-shadow:0 3px 18px rgba(0,0,0,.7)}
+.vA .despedida .firma{margin-top:36px;font-family:'Prompt',sans-serif;font-weight:500;font-size:24px;letter-spacing:.3em;text-transform:uppercase;color:var(--oro)}
+.vA .despedida .deseo{margin-top:10px;font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:62px;letter-spacing:.1em;text-transform:uppercase;color:var(--crema);text-shadow:0 4px 24px rgba(0,0,0,.6)}
+.vA .despedida .anio{margin-top:18px;font-family:'Palatino Linotype','Book Antiqua',Palatino,Georgia,serif;font-size:290px;letter-spacing:.04em;color:#f3d588;text-shadow:0 7px 0 #7a5518,0 22px 44px rgba(0,0,0,.65)}
+
+/* ---- celular de pie ---- */
+html[data-version="A"] body{background:#0c0304}
+#escenario.vertical.vA .logo,#escenario.vertical.vA .portada .logo{width:150px;left:50px;top:84px}
+#escenario.vertical.vA .portada .bloque{top:1270px;padding:0 40px}
+#escenario.vertical.vA .portada .titulo{font-size:98px;line-height:1.15}
+#escenario.vertical.vA .portada .titulo em{display:block}
+#escenario.vertical.vA .portada .resp{margin-top:26px;font-size:36px;line-height:1.35}
+#escenario.vertical.vA .portada .resp span{display:block}
+#escenario.vertical.vA .portada .resp i{display:block;margin:2px 0}
+#escenario.vertical.vA .lectura{padding-top:365px}
+#escenario.vertical.vA .lectura .titulo{font-size:58px;line-height:1.2;letter-spacing:.08em}
+#escenario.vertical.vA .lectura .panel{--max-h:1170px;margin-top:34px;padding:46px 50px 36px}
+#escenario.vertical.vA .lectura .panel p{line-height:1.42}
+#escenario.vertical.vA .gozos{padding-top:500px}
+#escenario.vertical.vA .gozos .titulo{font-size:92px}
+#escenario.vertical.vA .gozos .panel{margin-top:30px;padding:30px 40px 36px}
+#escenario.vertical.vA .gozos .panel p{font-size:44px;line-height:1.4;text-align:left}
+#escenario.vertical.vA .gozos .solista{font-size:20px}
+#escenario.vertical.vA .gozos .todos{margin-top:34px;gap:16px 22px;padding:24px 30px}
+#escenario.vertical.vA .gozos .todos small{font-size:20px}
+#escenario.vertical.vA .gozos .todos span{font-size:40px}
+#escenario.vertical.vA .gozos>.puntos{margin-top:34px}
+#escenario.vertical.vA .gozos.final .todos{margin-top:60px;padding:44px 40px 50px}
+#escenario.vertical.vA .gozos.final .todos span{font-size:50px;line-height:1.35}
+#escenario.vertical.vA .despedida .bloque{top:520px;left:40px;right:40px}
+#escenario.vertical.vA .despedida .gracias{font-size:46px}
+#escenario.vertical.vA .despedida .firma{margin-top:60px;font-size:27px;letter-spacing:.24em}
+#escenario.vertical.vA .despedida .deseo{font-size:78px;line-height:1.2;margin-top:18px}
+#escenario.vertical.vA .despedida .anio{font-size:300px;margin-top:30px}

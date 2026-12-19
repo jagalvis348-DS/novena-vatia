@@ -83,9 +83,11 @@
   function ajustar() {
     const rango = document.createRange();
     slides.forEach((s) => {
+      s.querySelectorAll('.titulo').forEach((el) => { el.style.fontSize = ''; });        // se parte de cero: el ajuste se repite al girar el celular
+      s.querySelectorAll('.panel,.todos').forEach((el) => { el.style.removeProperty('--fs-verso'); el.style.removeProperty('--fs'); });
       const t = $('.cab .titulo', s);
       if (t) { const cs = getComputedStyle(t), max = parseFloat(cs.getPropertyValue('--titulo-max')) || 1200; let fs = parseFloat(cs.fontSize);
-        const ancho = () => { rango.selectNodeContents(t); return rango.getBoundingClientRect().width / (escenario.getBoundingClientRect().width / 1920); };   // ancho real del texto
+        const ancho = () => { rango.selectNodeContents(t); return rango.getBoundingClientRect().width / (escenario.getBoundingClientRect().width / W); };   // ancho real del texto
         while (ancho() > max && fs > 30) { fs -= 2; t.style.fontSize = fs + 'px'; } }
       const p = $('.panel', s);
       if (s.classList.contains('lectura')) {
@@ -101,13 +103,14 @@
           rango.selectNodeContents(v); const r = rango.getBoundingClientRect(), c = caja.getBoundingClientRect(), k = c.width / caja.offsetWidth;
           return r.right <= c.right - parseFloat(cs.paddingRight) * k + 1 && r.left >= c.left + parseFloat(cs.paddingLeft) * k - 1;
         };
-        while (!cabe() && fs > 26) { fs -= 1; caja.style.setProperty('--fs-verso', fs + 'px'); }
+        const partido = () => { rango.selectNodeContents(v); const rs = [...rango.getClientRects()]; return rs.some((r) => Math.abs(r.top - rs[0].top) > 5); };     // en vertical se achica hasta 36 px; si aun no cabe, el verso sigue en otra linea con sangria
+        while ((vertical ? partido() && fs > 36 : !cabe() && fs > 26)) { fs -= 1; caja.style.setProperty('--fs-verso', fs + 'px'); }
       });
     });
   }
 
   /* ---------- 5. navegacion ---------- */
-  let actual = -1, escenaActual = null;
+  let actual = -1, escenaActual = null, W = 1920, H = 1080, vertical = null, lista_ok = false;
   const cont = $('#contador'), barra = $('#progreso i');
   function ir(n) {
     n = Math.max(0, Math.min(lista.length - 1, n));
@@ -143,6 +146,9 @@
     else if (k === 'h' || k === 'H') alternarControles();
   });
   $('#btn-ant').onclick = ant; $('#btn-sig').onclick = sig; $('#btn-pc').onclick = pantallaCompleta; $('#btn-ocultar').onclick = alternarControles;
+  capaSlides.addEventListener('click', (e) => {               // tocar o hacer clic: a la derecha avanza, en el tercio izquierdo retrocede
+    const r = escenario.getBoundingClientRect(); ((e.clientX - r.left) / r.width < 0.33 ? ant : sig)();
+  });
   let x0 = null;
   document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
   document.addEventListener('touchend', (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 50) (dx < 0 ? sig : ant)(); x0 = null; });
@@ -153,15 +159,29 @@
   document.addEventListener('mousemove', despertar); document.addEventListener('touchstart', despertar, { passive: true }); despertar();
 
   /* ---------- 6. escala 16:9 a cualquier pantalla ---------- */
+  // En pantallas verticales (celular de pie) el lienzo pasa a 1080x1920: el texto ocupa el ancho y la ilustracion queda abajo.
+  // Cada fondo se encuadra sobre su figura principal (FOCO = centro horizontal del encuadre, en unidades del dibujo).
+  const FOCO = { A: { portada: 960, gozos: 960, _: 1554 }, B: { portada: 1330, _: 1420 }, C: { portada: 960, _: 1400 } }[V];
   function escalar() {
-    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    const v = innerHeight > innerWidth * 1.15;
+    if (v !== vertical) {
+      vertical = v; W = v ? 1080 : 1920; H = v ? 1920 : 1080;
+      escenario.classList.toggle('vertical', v); document.body.classList.toggle('vertical', v);
+      escenario.style.width = W + 'px'; escenario.style.height = H + 'px';
+      Object.entries(escenas).forEach(([e, el]) => {
+        const cx = FOCO[e] === undefined ? FOCO._ : FOCO[e];
+        el.setAttribute('viewBox', v ? `${Math.max(0, Math.min(1312.5, cx - 303.75))} 0 607.5 1080` : '0 0 1920 1080');
+      });
+      if (lista_ok) ajustar();
+    }
+    const k = Math.min(innerWidth / W, innerHeight / H);
     escenario.style.transform = `translate(-50%,-50%) scale(${k})`;
   }
   addEventListener('resize', escalar); escalar();
 
   /* ---------- 7. arranque ---------- */
   function arrancar() {
-    ajustar();
+    ajustar(); lista_ok = true;
     if (window.iniciarParticulas) window.iniciarParticulas($('#particulas'), V);
     ir((parseInt(location.hash.slice(1), 10) || 1) - 1);
     document.body.classList.add('lista');
@@ -171,17 +191,18 @@
 
   // autoverificacion (abrir con ?prueba): textos dentro del lienzo y de su panel
   function reporte() {
-    const k = escenario.getBoundingClientRect().width / 1920, E = escenario.getBoundingClientRect(), fallas = [];
+    const k = escenario.getBoundingClientRect().width / W, E = escenario.getBoundingClientRect(), fallas = [];
     slides.forEach((s, i) => {
       if (s.dataset.desborda === '1') fallas.push(`slide ${i + 1}: el panel supera el alto maximo`);
       s.querySelectorAll('.titulo,.panel,.todos,.resp,.logo,.cierre,.verso,.gracias,.firma,.deseo,.anio').forEach((el) => {
         const r = el.getBoundingClientRect(); if (!r.width) return;
         const x = (r.left - E.left) / k, y = (r.top - E.top) / k, x2 = (r.right - E.left) / k, y2 = (r.bottom - E.top) / k;
-        if (x < 0 || y < 0 || x2 > 1920.5 || y2 > 1080.5) fallas.push(`slide ${i + 1}: ${el.className} fuera del lienzo (${Math.round(x)},${Math.round(y)})-(${Math.round(x2)},${Math.round(y2)})`);
+        if (x < 0 || y < 0 || x2 > W + 0.5 || y2 > H + 0.5) fallas.push(`slide ${i + 1}: ${el.className} fuera del lienzo (${Math.round(x)},${Math.round(y)})-(${Math.round(x2)},${Math.round(y2)})`);
       });
-      s.querySelectorAll('.verso').forEach((v) => { if (v.getClientRects().length > 1) fallas.push(`slide ${i + 1}: verso partido`); });
+      const rg = document.createRange();
+      s.querySelectorAll('.verso').forEach((v) => { rg.selectNodeContents(v); const rs = [...rg.getClientRects()]; if (!vertical && rs.some((r) => Math.abs(r.top - rs[0].top) > 5)) fallas.push(`slide ${i + 1}: verso partido`); });
     });
     const tam = slides.filter((s) => s.dataset.fs).map((s) => +s.dataset.fs);
-    document.body.insertAdjacentHTML('beforeend', `<pre id="reporte">REPORTE ${V}: ${lista.length} diapositivas; cuerpo de lectura entre ${Math.min(...tam)} y ${Math.max(...tam)} px; fallas: ${fallas.length}\n${fallas.join('\n')}</pre>`);
+    document.body.insertAdjacentHTML('beforeend', `<pre id="reporte">REPORTE ${V}${vertical ? ' vertical' : ''}: ${lista.length} diapositivas; cuerpo de lectura entre ${Math.min(...tam)} y ${Math.max(...tam)} px; fallas: ${fallas.length}\n${fallas.join('\n')}</pre>`);
   }
 })();

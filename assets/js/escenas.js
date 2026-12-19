@@ -226,7 +226,7 @@
     else if (escena === 'dia6') c += belen(40, -84, 0.46, '#2a120c', '#ffd58a') + viaje(-70, -50, 1.5, { b: oro, m: oro, j: oro });
     else if (escena === 'nino') c += sagrada(0, -22, 2.7, oro, { establo: false, maria: false, jose: false, rluz: 110, nino: '#fffbea' });
     else c += sagrada(0, -14, 1.08, oro, { establo: false, rluz: 240, nino: '#fffbea' });
-    return `<g transform="translate(${x},${y}) scale(${k})">
+    return `<g class="nicho" transform="translate(${x},${y}) scale(${k})">
       <path d="M-250,0 V-330 A250,250 0 0 1 250,-330 V0Z" fill="url(#gNichoA)"/>
       <g clip-path="url(#arcoA)"><g transform="translate(-250,-580)">${estrellas(46, 9, { w: 500, h: 320, color: '#f6e3a6', rmax: 1.8 })}</g>${c}</g>
       <path d="M-250,0 V-330 A250,250 0 0 1 250,-330 V0Z" fill="none" stroke="${oro}" stroke-width="5"/>
