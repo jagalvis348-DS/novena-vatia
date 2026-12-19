@@ -1,0 +1,53 @@
+/* Version C · Navidad magica y artistica: papel recortado a color, tarjetas claras, lima de Vatia como acento */
+/* respaldo de Gabriola (solo viene con Windows): Charm, licencia libre OFL, ajustada al mismo ancho */
+@font-face{font-family:'Charm C';src:url('../fuentes/charm-400.ttf') format('truetype');size-adjust:78%}
+#escenario.vC{--acento:#BBE437;--zoom:1.05;--pan:-6px;font-family:'Prompt',sans-serif;color:#2a1a55}
+.vC .logo{width:118px;left:110px;bottom:18px}
+.vC .kicker,.vC .filete{display:none}
+.vC .titulo{--titulo-max:1150px;font-family:Gabriola,'Charm C','Palatino Linotype',serif;font-weight:400;color:#fff6cf;text-shadow:0 5px 0 rgba(26,17,64,.55),0 18px 40px rgba(0,0,0,.45)}
+/* transicion con rebote suave */
+.vC .slide.activa .rv{animation-name:aparece-c;animation-timing-function:cubic-bezier(.2,1.3,.4,1)}
+@keyframes aparece-c{from{opacity:0;transform:translateY(40px) scale(.96)}to{opacity:1;transform:none}}
+/* portada: las areas van integradas bajo el titulo, como parte de la ilustracion */
+.vC .portada .bloque{position:absolute;left:0;right:0;top:84px;text-align:center}
+.vC .portada .titulo{--titulo-max:1700px;font-size:212px;line-height:.9}
+.vC .portada .titulo em{font-style:normal;color:#ffd75e}
+.vC .portada .resp{margin-top:-4px;font-weight:600;font-size:35px;letter-spacing:.05em;color:#fff6cf;text-shadow:0 3px 0 rgba(26,17,64,.6)}
+.vC .portada .resp i{font-style:normal;color:#ffd75e;margin:0 22px;display:inline-block;animation:gira-c 8s linear infinite}
+@keyframes gira-c{to{transform:rotate(360deg)}}
+.vC .portada .logo{width:180px;left:auto;right:80px;bottom:64px}
+/* lectura */
+.vC .cab{position:absolute;left:110px;top:128px}
+.vC .cab .titulo{font-size:100px;line-height:.85}
+.vC .panel{position:absolute;left:110px;border-radius:30px;background:#fff8ea;box-shadow:0 14px 0 rgba(26,17,64,.38),0 40px 70px rgba(0,0,0,.4);border:3px solid #fff}
+.vC .lectura .panel{--max-h:745px;--fs-max:40px;--fs-min:28px;width:1190px;top:236px;padding:40px 54px 28px}
+.vC .lectura .panel p{line-height:1.5;color:#2a1a55}
+.vC .todos{margin-top:24px;display:flex;align-items:center;gap:22px;background:#2a1a55;border-radius:18px;padding:16px 26px}
+.vC .todos small{font-weight:700;font-size:16px;letter-spacing:.16em;color:#BBE437;white-space:nowrap}
+.vC .todos span{font-size:27px;font-weight:500;color:#fff8ea}
+.vC .cierre{margin-top:14px;font-size:28px;font-weight:700;color:#b5432f}
+.vC .puntos{color:#2a1a55}
+/* gozos */
+.vC .gozos .cab{top:120px}
+.vC .gozos .cab .titulo{font-size:180px}
+.vC .gozos .panel{top:322px;width:1100px;padding:40px 54px 36px;transform:rotate(-1deg)}
+.vC .gozos .solista{display:inline-block;font-weight:700;font-size:18px;letter-spacing:.2em;color:#fff;background:#ff6b5a;border-radius:999px;padding:6px 18px;margin-bottom:16px}
+.vC .gozos .panel p{font-size:44px;line-height:1.45;font-weight:500}
+.vC .gozos .todos{position:absolute;left:150px;top:752px;width:1100px;margin:0;background:#ff6b5a;transform:rotate(1deg);box-shadow:0 12px 0 rgba(26,17,64,.38);padding:22px 32px;color:#2a1a55}
+.vC .gozos .todos small{color:#2a1a55;background:#BBE437;padding:8px 16px;border-radius:999px}
+.vC .gozos .todos span{font-size:36px;font-weight:700;color:#fff}
+.vC .gozos>.puntos{position:absolute;left:150px;width:1100px;top:880px;color:#fff6cf}
+.vC .gozos.final .todos{top:380px;flex-direction:column;align-items:flex-start;gap:16px;padding:40px 44px 44px}
+.vC .gozos.final .todos span{font-size:50px;line-height:1.36}
+.vC .gozos.final>.puntos{top:700px}
+
+/* despedida: el anio en digitos de colores, como recortes de papel */
+.vC .despedida .bloque{left:0;right:0;top:122px;text-align:center}
+.vC .despedida .gracias{font-weight:500;font-size:34px;line-height:1.3;color:#fff6cf;text-shadow:0 3px 0 rgba(26,17,64,.6)}
+.vC .despedida .firma{margin-top:18px;font-weight:600;font-size:26px;letter-spacing:.14em;text-transform:uppercase;color:#BBE437;text-shadow:0 3px 0 rgba(26,17,64,.6)}
+.vC .despedida .deseo{margin-top:4px;font-family:Gabriola,'Charm C','Palatino Linotype',serif;font-size:108px;line-height:.9;color:#fff6cf;text-shadow:0 5px 0 rgba(26,17,64,.55),0 18px 40px rgba(0,0,0,.45)}
+.vC .despedida .anio{font-size:250px;letter-spacing:.03em;-webkit-text-stroke:14px #fff8ea;paint-order:stroke fill;filter:drop-shadow(0 12px 0 rgba(26,17,64,.5))}
+.vC .dig:nth-child(1){color:#ff6b5a;rotate:-5deg}.vC .dig:nth-child(2){color:#2fb6c9;rotate:4deg}
+.vC .dig:nth-child(3){color:#8fc41c;rotate:-3deg}.vC .dig:nth-child(4){color:#e0509b;rotate:5deg}.vC .dig:nth-child(5){color:#ff9f2e;rotate:-4deg}
+.vC .despedida .chispa{color:#ffd75e;-webkit-text-stroke:0}
+.vC .despedida .logo{width:180px;left:auto;right:80px;bottom:64px}

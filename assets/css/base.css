@@ -1,0 +1,152 @@
+/* base.css — lienzo 1920x1080, capas, transiciones, controles y movimiento de las ilustraciones. Comun a las tres versiones. */
+@font-face{font-family:'Prompt';font-weight:400;src:url('../fuentes/prompt-400.woff2') format('woff2')}
+@font-face{font-family:'Prompt';font-weight:500;src:url('../fuentes/prompt-500.woff2') format('woff2')}
+@font-face{font-family:'Prompt';font-weight:600;src:url('../fuentes/prompt-600.woff2') format('woff2')}
+@font-face{font-family:'Prompt';font-weight:700;src:url('../fuentes/prompt-700.woff2') format('woff2')}
+@font-face{font-family:'Brinnan';font-weight:700;src:url('../fuentes/brinnan-700.otf') format('opentype')}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#000}
+body.reposo,body.sin-controles{cursor:none}
+#escenario{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;overflow:hidden;opacity:0;transition:opacity 1.2s}
+body.lista #escenario{opacity:1}
+#fondos,#particulas,#slides{position:absolute;inset:0}
+#particulas{width:1920px;height:1080px;pointer-events:none}
+#fondos{z-index:0}#particulas{z-index:1}#slides{z-index:3}
+
+/* ---- fondos: uno por seccion, con fundido entre secciones ---- */
+.escena{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0;
+  transform:scale(var(--zoom,1)) translateX(calc(var(--paso,0)*var(--pan,0px)));transition:transform 2.2s cubic-bezier(.4,0,.2,1)}
+.escena.activa{display:block;animation:entra-escena 1.5s ease both}
+.escena.saliendo{display:block;animation:sale-escena 1.5s ease both}
+@keyframes entra-escena{from{opacity:0}to{opacity:1}}
+@keyframes sale-escena{from{opacity:1}to{opacity:0}}
+
+/* ---- diapositivas ---- */
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s .6s}
+.slide.activa{opacity:1;visibility:visible;transition:opacity .6s ease .3s,visibility 0s .3s}
+.slide .rv{opacity:0}
+.slide.activa .rv{animation:aparece .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(.45s + var(--i,0)*.16s)}
+@keyframes aparece{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.slide.activa .texto p{animation:aparece-suave 1s ease both}
+.slide.activa .texto p:nth-child(2){animation-delay:.25s}.slide.activa .texto p:nth-child(3){animation-delay:.5s}
+@keyframes aparece-suave{from{opacity:.0}to{opacity:1}}
+.logo{position:absolute;height:auto}
+p{text-wrap:pretty}
+.titulo{white-space:nowrap}
+.panel{--fs:36px}
+.panel .texto p{font-size:var(--fs);margin:0}
+.panel .texto p+p{margin-top:.62em}
+.verso{display:block;white-space:nowrap;font-size:var(--fs-verso,inherit)!important}
+.lector{font-family:'Prompt',sans-serif;font-size:22px;opacity:.8;margin-top:6px}
+.puntos{display:flex;gap:9px;justify-content:center;margin-top:18px}
+.puntos i{width:9px;height:9px;border-radius:50%;background:currentColor;opacity:.28}
+.puntos i.on{opacity:.95;width:26px;border-radius:9px}
+/* ecualizador: se mueve en la respuesta cantada de los gozos */
+.eq{display:inline-flex;align-items:flex-end;gap:4px;height:30px}
+.eq b{width:5px;height:100%;border-radius:3px;background:currentColor;transform-origin:bottom;animation:eq 1s ease-in-out infinite}
+.eq b:nth-child(2){animation-delay:-.2s}.eq b:nth-child(3){animation-delay:-.55s}.eq b:nth-child(4){animation-delay:-.35s}.eq b:nth-child(5){animation-delay:-.75s}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.slide:not(.activa) *{animation-play-state:paused}
+
+/* ---- controles discretos ---- */
+#controles{position:absolute;right:26px;bottom:12px;display:flex;align-items:center;gap:4px;padding:5px 8px;border-radius:999px;
+  background:rgba(0,0,0,.45);color:#fff;font:500 17px 'Prompt',sans-serif;transition:opacity .5s;z-index:20}
+#controles button{all:unset;cursor:pointer;width:34px;height:30px;display:grid;place-items:center;border-radius:999px;font-size:19px;opacity:.85}
+#controles button:hover{background:rgba(255,255,255,.18);opacity:1}
+#controles button:focus-visible{outline:2px solid #fff}
+#contador{min-width:74px;text-align:center;font-variant-numeric:tabular-nums;opacity:.9}
+#progreso{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.10);z-index:19;transition:opacity .5s}
+#progreso i{display:block;height:100%;width:0;background:var(--acento,#ffd98a);transition:width .6s ease}
+body.reposo #controles{opacity:0}
+body.sin-controles #controles,body.sin-controles #progreso{opacity:0;pointer-events:none}
+#reporte{position:fixed;left:0;top:0;z-index:99;background:#fff;color:#000;font:14px monospace;padding:8px;white-space:pre-wrap}
+
+/* =================== movimiento de las ilustraciones (SVG) =================== */
+.escena:not(.activa) *{animation-play-state:paused}
+.titila{animation:titila 4.5s ease-in-out infinite}
+@keyframes titila{0%,100%{opacity:.25}50%{opacity:1}}
+.pulso{animation:pulso 5s ease-in-out infinite}
+@keyframes pulso{0%,100%{opacity:.72}50%{opacity:1}}
+.parpadea{animation:parpadea 2.6s ease-in-out infinite}
+@keyframes parpadea{0%,100%{opacity:.75}22%{opacity:1}40%{opacity:.82}63%{opacity:.98}80%{opacity:.7}}
+.destella{transform-box:fill-box;transform-origin:center;animation:destella 6s ease-in-out infinite}
+@keyframes destella{0%,100%{transform:scale(.9) rotate(0deg);opacity:.9}50%{transform:scale(1.12) rotate(8deg);opacity:1}}
+.hazluz{animation:hazluz 7s ease-in-out infinite}
+@keyframes hazluz{0%,100%{opacity:.55}50%{opacity:1}}
+.llama{transform-box:fill-box;transform-origin:50% 100%;animation:llama 1.7s ease-in-out infinite}
+@keyframes llama{0%,100%{transform:scale(1,1) skewX(0)}25%{transform:scale(.92,1.1) skewX(3deg)}50%{transform:scale(1.05,.94) skewX(-2deg)}75%{transform:scale(.95,1.07) skewX(-4deg)}}
+.brisa{transform-box:fill-box;transform-origin:0 50%;animation:brisa 8s ease-in-out infinite}
+@keyframes brisa{0%,100%{transform:rotate(-.8deg)}50%{transform:rotate(1.1deg)}}
+.mece{animation:mece 9s ease-in-out infinite}
+@keyframes mece{0%,100%{transform:rotate(-1.4deg)}50%{transform:rotate(1.4deg)}}
+.pendulo{animation:pendulo 5s ease-in-out infinite}
+@keyframes pendulo{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(4.5deg)}}
+.gira-lento{transform-box:fill-box;transform-origin:center;animation:gira-lento 9s ease-in-out infinite}
+@keyframes gira-lento{0%,100%{transform:rotate(-16deg) scale(.94)}50%{transform:rotate(16deg) scale(1.06)}}
+.bombillo{animation:bombillo 2.2s ease-in-out infinite}
+@keyframes bombillo{0%,100%{opacity:.10}50%{opacity:.55}}
+.campanea{transform-box:fill-box;transform-origin:50% 0;animation:campanea 1.5s ease-in-out infinite}
+@keyframes campanea{0%,100%{transform:rotate(-13deg)}50%{transform:rotate(13deg)}}
+.nota{animation:nota 5s ease-in-out infinite}
+@keyframes nota{0%{transform:translate(0,10px);opacity:0}20%{opacity:1}80%{opacity:1}100%{transform:translate(26px,-46px);opacity:0}}
+.onda{animation:onda 6s ease-in-out infinite}
+@keyframes onda{0%,100%{transform:translateY(-5px)}50%{transform:translateY(6px)}}
+.flota{animation:flota 7s ease-in-out infinite}
+@keyframes flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+.deriva{animation:deriva 90s linear infinite alternate}
+@keyframes deriva{from{transform:translateX(-10px)}to{transform:translateX(-120px)}}
+.niebla{animation:niebla 34s ease-in-out infinite alternate}
+@keyframes niebla{from{transform:translateX(-150px)}to{transform:translateX(150px)}}
+.capa{animation:camara 24s ease-in-out infinite alternate}
+@keyframes camara{from{transform:translateX(calc(var(--d,0)*-1px))}to{transform:translateX(calc(var(--d,0)*1px))}}
+.cometa{animation:cometa 9s ease-in-out infinite}
+@keyframes cometa{0%,100%{transform:translate(0,0)}50%{transform:translate(14px,-8px)}}
+.escena.activa .cometa{animation:cometa-llega 2.6s cubic-bezier(.2,.7,.2,1) both,cometa 9s ease-in-out 2.6s infinite}
+@keyframes cometa-llega{from{transform:translate(-520px,190px);opacity:0}to{transform:none;opacity:1}}
+.fugaz{opacity:0;animation:fugaz 13s linear infinite}
+@keyframes fugaz{0%,86%{opacity:0;transform:translate(300px,90px) rotate(24deg)}88%{opacity:1}96%{opacity:1}100%{opacity:0;transform:translate(1050px,430px) rotate(24deg)}}
+.camina{animation:camina 1.1s ease-in-out infinite}
+@keyframes camina{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+/* ovejas: llegan caminando desde los extremos hasta el pesebre */
+.oveja .cabecea{transform-box:fill-box;transform-origin:20% 80%;animation:cabecea 4s ease-in-out infinite}
+@keyframes cabecea{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(10deg)}90%{transform:rotate(-3deg)}}
+.oveja.entra{transform:translateX(var(--desde))}
+.escena.activa .oveja.entra{animation:oveja-entra var(--dur) cubic-bezier(.25,.5,.35,1) var(--espera) both}
+@keyframes oveja-entra{from{transform:translateX(var(--desde))}to{transform:none}}
+.escena.activa .oveja.entra .trote{animation:trote .42s ease-in-out var(--espera) var(--n)}
+@keyframes trote{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.escena.activa .oveja.entra .pata{transform-box:fill-box;transform-origin:50% 0;animation:pata .42s ease-in-out var(--espera) var(--n)}
+.escena.activa .oveja.entra .pata2{animation-direction:reverse}
+@keyframes pata{0%,100%{transform:rotate(-24deg)}50%{transform:rotate(24deg)}}
+
+/* ---- modo captura (?captura): estado final sin fundidos, para sacar fotos de revision ---- */
+body.captura #escenario{opacity:1;transition:none}
+body.captura .slide{transition:none!important;filter:none!important}
+body.captura .rv,body.captura .texto p{opacity:1!important;animation:none!important}
+body.captura .escena.activa{opacity:1;animation:none}
+body.captura .oveja.entra,body.captura .trote,body.captura .pata{transform:none!important;animation:none!important}
+body.captura .cometa,body.captura .titila,body.captura .nota,body.captura .fugaz{animation:none!important}
+body.captura #controles{display:none}
+
+/* ---- diapositiva final de felicitacion: el anio entra digito a digito y queda flotando entre destellos ---- */
+.despedida .bloque{position:absolute}
+.despedida p{margin:0}
+.despedida .gracias span{display:block}
+.despedida .deseo,.despedida .firma{white-space:nowrap}
+.despedida .anio{position:relative;display:inline-block;white-space:nowrap;font-weight:700;line-height:.92}
+.despedida .dig{display:inline-block;opacity:0}
+.slide.activa .dig{animation:dig-cae .95s cubic-bezier(.2,1.5,.4,1) both,dig-flota 3.6s ease-in-out infinite;
+  animation-delay:calc(1.3s + var(--n)*.14s),calc(2.5s + var(--n)*.28s)}
+@keyframes dig-cae{from{opacity:0;transform:translateY(-130px) scale(.55)}to{opacity:1;transform:none}}
+@keyframes dig-flota{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+.despedida .chispa{position:absolute;font-style:normal;font-weight:400;line-height:1;opacity:0;color:var(--acento)}
+.slide.activa .chispa{animation:chispea 2.6s ease-in-out infinite}
+@keyframes chispea{0%,100%{opacity:0;transform:scale(.3) rotate(0deg)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.chispa:nth-of-type(1){left:-7%;top:8%;font-size:46px;animation-delay:2.2s}
+.chispa:nth-of-type(2){left:17%;top:-4%;font-size:30px;animation-delay:3.1s}
+.chispa:nth-of-type(3){left:46%;top:-7%;font-size:54px;animation-delay:2.6s}
+.chispa:nth-of-type(4){left:77%;top:-3%;font-size:34px;animation-delay:3.6s}
+.chispa:nth-of-type(5){left:103%;top:20%;font-size:50px;animation-delay:2.9s}
+.chispa:nth-of-type(6){left:99%;top:78%;font-size:30px;animation-delay:4s}
+.chispa:nth-of-type(7){left:-5%;top:76%;font-size:36px;animation-delay:3.4s}
+body.captura .dig,body.captura .chispa{opacity:1!important;animation:none!important}
