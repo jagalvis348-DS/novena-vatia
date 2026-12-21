@@ -19,8 +19,8 @@
   /* ---------- 1. lista de diapositivas ---------- */
   const lista = [{ tipo: 'portada', escena: 'portada' }];
   ['todos-los-dias', 'virgen-maria', 'san-jose', 'dia-quinto', 'dia-sexto'].forEach(agregarLectura);
-  const gz = sec('gozos'), respGozos = CFG.respuestaGozos || gz.cierre[1];
-  gz.estrofas.forEach((e, i) => lista.push({ tipo: 'gozos', escena: 'gozos', versos: e, respuesta: respGozos, parte: i, partes: gz.estrofas.length + 1 }));
+  const gz = sec('gozos'), respGozos = [].concat(CFG.respuestaGozos || gz.cierre[1]);   // una o varias frases que se alternan
+  gz.estrofas.forEach((e, i) => lista.push({ tipo: 'gozos', escena: 'gozos', versos: e, respuesta: respGozos[i % respGozos.length], parte: i, partes: gz.estrofas.length + 1 }));
   lista.push({ tipo: 'gozos final', escena: 'gozos', cierre: gz.cierre, parte: gz.estrofas.length, partes: gz.estrofas.length + 1 });
   agregarLectura('nino-jesus');
   if (CFG.despedida) lista.push({ tipo: 'despedida', escena: { A: 'gozos', B: 'gozos', C: 'portada' }[V], ...CFG.despedida });
